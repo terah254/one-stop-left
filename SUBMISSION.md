@@ -47,7 +47,7 @@ Our first map taught the wrong lesson. The nearest errand was meant to be a trap
 | Devvit app listing | https://developers.reddit.com/apps/one-stop-left |
 | Public test subreddit | https://www.reddit.com/r/one_stop_left_dev/ is public. The post page was checked while logged out after the change. It had 2 members on November 24. |
 | Exact public playable Reddit post | https://www.reddit.com/r/one_stop_left_dev/comments/1y49g7g/one_stop_left_three_errands_six_moves_one_matatu/ |
-| Installed version | 0.0.2, installed December 1, 2026. **Not confirmed working:** the game area was empty in a logged-out check. Test it with a logged-in account that is not a moderator. |
+| Installed version | 0.0.2, installed December 1, 2026. The main post includes the 0.0.2 start screen frame for the owner. **Not confirmed playable:** starting and playing the game still need testing. The game area was empty when logged out. Test it with a logged-in account that is not a moderator. |
 | Independent account verification | **PENDING — account outside the development team** |
 | Optional public source repository | https://github.com/terah254/one-stop-left |
 | Optional public video | **PENDING RECORDING / UPLOAD** |
@@ -80,12 +80,13 @@ Public video URL: **[PENDING]**. Rules say video is optional, should be under on
 - [ ] Confirm personal/team eligibility against official rules; original project, not a port.
 - [x] Registered slug `one-stop-left`.
 - [x] Upload version 0.0.2 and install it in r/one_stop_left_dev (December 1, 2026).
-- [ ] Check that the main Reddit post opens the new version.
+- [x] Check that the main Reddit post uses version 0.0.2 (confirmed from the frame address in the owner's account).
+- [ ] Start and play the game on Reddit, then check that progress is still there after a refresh.
 - [ ] On December 7, check that the first daily post and its pinned comment appear.
 - [x] Supply actual app listing URL.
 - [x] Supply actual public subreddit URL and exact playable post URL.
 - [x] Make the subreddit public, then open the post page while logged out.
-- [x] Check that the subreddit has fewer than 200 members (2 on November 24, 2026).
+- [x] Check that the subreddit has fewer than 200 members (2 when last checked, after it became public).
 - [ ] Verify a non-team, non-moderator account can open the normal permalink and play without developer help.
 - [ ] Verify mobile Reddit and desktop Reddit, launch, save/refresh and result discussion.
 - [ ] Complete all remaining required fields in the actual Devpost form.

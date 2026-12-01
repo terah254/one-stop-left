@@ -49,7 +49,7 @@ Difficulty rises at every step. Tests check that random legal moves are less lik
 
 ## Deployment status
 
-Version **0.0.2** was uploaded and installed in **r/one_stop_left_dev** on December 1, 2026. The subreddit was made public after this install, and the main post page now opens without logging in. **The game area was empty in that logged-out check, so the game has not been confirmed to work on Reddit.** The cause is not known yet, and it has not been tested with a logged-in account. The app has **not** been sent for publishing review.
+Version **0.0.2** was uploaded and installed in **r/one_stop_left_dev** on December 1, 2026. The subreddit was made public after this install, and the main post page now opens without logging in. When the owner is logged in, the main post includes the 0.0.2 start screen frame. **The game has not been played on Reddit yet, and its area was empty when logged out.** The cause of the empty area is not known, and no other account has tested the game. The app has **not** been sent for publishing review.
 
 | Link | Status |
 | --- | --- |
