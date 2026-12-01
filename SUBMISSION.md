@@ -28,17 +28,21 @@ The **Conductor's Run** is ready to play at any time. It starts with small maps,
 
 After you win, **Where everyone rode** shows how many riders used each line and names your rarest one. It gives the comments something specific to discuss: who found the unusual route, and which line fooled people? The server checks a winning route before sending this map, so it cannot spoil the puzzle early.
 
-The app is built to create a post for each day, keeping that day's route, comments and discussion prompt together. The feed shows the day's real map before you tap. You can share an emoji result with no stop names, build a daily streak, or play without logging in. Nothing is posted for you.
+The app is built to create a post for each day, keeping that day's route, comments and discussion prompt together. The feed shows the day's real map before you tap. You can share an emoji result with no stop names and build a daily streak. The game never posts or comments from your account.
 
 ### How it was built
 
-We used Devvit Web, React, TypeScript, Hono, Redis and Devvit's scheduler. The same rules run in the game, on the server and in the tests. The server replays each submitted route and counts each signed-in player once per day. The solver tracks your stop, finished errands and, on rush-hour maps, the number of moves used. Separate searches confirm its answers. A computer search suggested networks for the harder daily maps, and we chose the final set. For the 30 levels, a search script found and selected the networks using fixed difficulty rules, and separate tests check the results. The SVG artwork and short sound effects are made in code, and sound is off until you turn it on. The game supports keyboards, screen readers, dark mode and reduced motion.
+We used Devvit Web, React, TypeScript, Hono, Redis and Devvit's scheduler. The same rules run in the game, on the server and in the tests. The server replays each submitted route and counts each signed-in player once per route. The solver tracks your stop, finished errands and, on rush-hour maps, the number of moves used. Separate searches confirm its answers. A computer search suggested networks for the harder daily maps, and we chose the final set. For the 30 levels, a search script found and selected the networks using fixed difficulty rules, and separate tests check the results. The SVG artwork and short sound effects are made in code, and sound is off until you turn it on. The game supports keyboards, screen readers, dark mode and reduced motion.
 
 ### The hardest design problem
 
 Our first map taught the wrong lesson. The nearest errand was meant to be a trap, but our solver showed it was the best first move. We redrew the map so that the obvious start now takes one move too many. We then held the twists to the same standard: if the arrows or closing lines did not make the best route longer, the map did not make the season.
 
-**Deployment/playtest status before pasting:** Code and local tests are implemented; live Reddit integration and five-person playtesting are still pending. Do not present these as completed outcomes. Replace this status with actual deployment and verification facts before final submission. AI coding assistance was used; original design direction came from the entrant.
+This project was developed with AI coding assistance from the entrant's game brief.
+
+---
+
+**Stop copying here. The rest of this file is for the entrant only.** On December 1, the owner reported no issues with the game. A test from another account and the five-player test are not recorded, so do not claim them. Do not say that the game works while logged out: its area was empty in the only logged-out check.
 
 ## Required live URLs — replace after deployment
 
@@ -47,7 +51,7 @@ Our first map taught the wrong lesson. The nearest errand was meant to be a trap
 | Devvit app listing | https://developers.reddit.com/apps/one-stop-left |
 | Public test subreddit | https://www.reddit.com/r/one_stop_left_dev/ is public. The post page was checked while logged out after the change. It had 2 members on November 24. |
 | Exact public playable Reddit post | https://www.reddit.com/r/one_stop_left_dev/comments/1y49g7g/one_stop_left_three_errands_six_moves_one_matatu/ |
-| Installed version | 0.0.2, installed December 1, 2026. The main post includes the 0.0.2 start screen frame for the owner. **Not confirmed playable:** starting and playing the game still need testing. The game area was empty when logged out. Test it with a logged-in account that is not a moderator. |
+| Installed version | 0.0.2, installed December 1, 2026. The main post uses this version, and the owner reported no issues with the game that day. The game area was empty in a logged-out check. Still test it with a logged-in account that is not a moderator. |
 | Independent account verification | **PENDING — account outside the development team** |
 | Optional public source repository | https://github.com/terah254/one-stop-left |
 | Optional public video | **PENDING RECORDING / UPLOAD** |
@@ -81,7 +85,9 @@ Public video URL: **[PENDING]**. Rules say video is optional, should be under on
 - [x] Registered slug `one-stop-left`.
 - [x] Upload version 0.0.2 and install it in r/one_stop_left_dev (December 1, 2026).
 - [x] Check that the main Reddit post uses version 0.0.2 (confirmed from the frame address in the owner's account).
-- [ ] Start and play the game on Reddit, then check that progress is still there after a refresh.
+- [x] Owner's game check: no issues reported on December 1. Results for individual steps were not recorded.
+- [ ] Check that progress appears on a second device using the same account.
+- [ ] Ask the organizers whether judges will be logged in to Reddit.
 - [ ] On December 7, check that the first daily post and its pinned comment appear.
 - [x] Supply actual app listing URL.
 - [x] Supply actual public subreddit URL and exact playable post URL.
@@ -111,7 +117,7 @@ Rules govern. The overview's abbreviated list omits the formally required text d
 
 ## Optional Developer Platform feedback survey draft
 
-**Scope:** Genuine setup/build observations only. Live Reddit testing is pending, so this is not a claim about runtime behavior.
+**Scope:** Genuine setup and build observations only. The draft does not make claims about how the game runs on Reddit. Before sending it, update its last paragraph with your own Reddit test results.
 
 “I built a TypeScript daily route puzzle from `reddit/devvit-template-react`, using Devvit 0.15.4 on Windows PowerShell and Node 24.21.0.
 

@@ -45,11 +45,11 @@ Difficulty rises at every step. Tests check that random legal moves are less lik
 - **A post for each day:** every daily post keeps its own route and comments, with a pinned discussion prompt. The main post always opens today's route.
 - **Spoiler-free sharing:** share an emoji pattern with no stop names. Nothing is posted for you.
 - **Streaks and a season ticket:** signed-in players build a daily streak. Everyone can replay past routes for stars. Future routes stay locked.
-- **No account needed:** logged-out players can play every open route.
+- **Guest support:** the code lets guests play and saves their progress on the device. This has not been confirmed on Reddit (see below).
 
 ## Deployment status
 
-Version **0.0.2** was uploaded and installed in **r/one_stop_left_dev** on December 1, 2026. The subreddit was made public after this install, and the main post page now opens without logging in. When the owner is logged in, the main post includes the 0.0.2 start screen frame. **The game has not been played on Reddit yet, and its area was empty when logged out.** The cause of the empty area is not known, and no other account has tested the game. The app has **not** been sent for publishing review.
+Version **0.0.2** was uploaded and installed in **r/one_stop_left_dev** on December 1, 2026. The subreddit was made public after this install, and the main post page now opens without logging in. The main post uses 0.0.2 when the owner is logged in, and the owner reported no issues with the game on December 1. **The game area was empty in a logged-out check**, and the cause is not known. No test from another account has been recorded. The app has **not** been sent for publishing review.
 
 | Link | Status |
 | --- | --- |
