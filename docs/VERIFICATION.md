@@ -55,6 +55,22 @@ Verified November 26, 2026:
 - Keyboard focus reaches the mode control before the map; station buttons retain their full accessible connection descriptions.
 - Type checks, lint, build, 14 unit/solver tests and all 10 browser scenarios passed.
 
+### Weekly themes, community features and 30 levels
+
+Verified November 29, 2026 with `npm run verify` (exit code 0). Earlier sections describe older builds. No code changed between this run and the commit.
+
+- Type checks and the production build passed. Lint had no warnings.
+- `npm test`: **30 passed**. Tests cover one-way and closing lines, stars, streak calculations, saved-data checks, the schedule and all 30 levels. The level tests check that difficulty rises at every step without using the search script.
+- `npm run validate:puzzles`: all 28 daily maps (December 7, 2026 to January 3, 2027) and 30 levels are valid.
+- `npm run test:browser`: **22 passed**.
+  - All 28 daily maps and all 30 levels were won using the real controls. The levels were played in order from 1 to 30.
+  - All 58 maps passed layout checks at 320, 390 and 1280 px in light and dark mode. The checks cover sideways scrolling, overlapping or small stops, cut-off names, and badges covering stops or names.
+  - On a 390×844 screen, the map and buttons fit without scrolling on four daily routes and levels 1, 18 and 30.
+- Earlier runs had test failures: two time limits, one wrong badge order and one heading search that matched two headings. The tests were corrected, and the final full run passed.
+- A code review found that large maps were solved repeatedly after a win. The solver now skips repeated positions and remembers each map's shortest length. This has not been timed on a phone.
+
+The browser tests use mock server responses. **These features have not been tested on Reddit:** Redis totals, stars and streaks, the rider map, hourly daily posts, pinned comments, sharing, the login prompt and the server's route checks. Reddit still has version 0.0.1, which does not include them.
+
 ## Real Reddit — PARTIALLY VERIFIED
 
 Verified November 24, 2026, as u/Late-Towel-5495:

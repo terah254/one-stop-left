@@ -29,7 +29,7 @@ Pacific Time in December is PST (UTC−8); Kenya EAT is UTC+3.
 | Judging ends | Dec 16, 18:00 | **Dec 17, 02:00** | **Dec 17, 05:00** |
 | Winners, on or around | Dec 17, 15:00 | Dec 17, 23:00 | Dec 18, 02:00 |
 
-The overview displays December 9 at 05:00 GMT+3, consistent with the rules. Internal submission target: December 7. The daily schedule covers December 7–30 UTC, including the easily missed December 17 UTC judging tail.
+The overview displays December 9 at 05:00 GMT+3, consistent with the rules. Internal submission target: December 7. The daily schedule covers December 7, 2026 to January 3, 2027 UTC, including the easily missed December 17 UTC judging tail.
 
 ## Formal requirements (rules §4)
 
@@ -56,8 +56,8 @@ Stage two uses **equally weighted** Delightful UX, Polish, **Reddity**, and Dail
 
 - UX: immediate playable map, contextual practice, no timer.
 - Polish: legible stop labels, touch targets, keyboard support, clear result/loss, undo and retry.
-- Reddity: fictional Nairobi-inspired transit identity; counts and route-choice discussion in the existing post.
-- Daily Content: curated distinct graphs, checked minima, documented UTC schedule.
+- Reddity: community line map after a win, a post and discussion prompt for each day, streaks and spoiler-free sharing. "Comment as me" was left out on purpose: in an unapproved app, it posts from the app account for everyone except the owner.
+- Daily Content: seven weekday themes, two rule twists that both appear during judging, 28 checked daily maps and an archive. The 30 levels are extra content that judges can play on any day.
 
 ## Differences and implications
 

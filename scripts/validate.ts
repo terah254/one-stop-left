@@ -1,14 +1,31 @@
-import { puzzles, original, SCHEDULE_START } from '../src/shared/puzzles.ts';
+import type { Puzzle } from '../src/shared/game.ts';
+import { chapterFor, levels } from '../src/shared/levels.ts';
+import {
+  dateFor,
+  original,
+  puzzles,
+  SCHEDULE_START,
+  themeFor,
+} from '../src/shared/puzzles.ts';
 import { solve, validate } from '../src/shared/solver.ts';
 
-for (const [i, p] of puzzles.entries()) {
-  const date = new Date(Date.parse(SCHEDULE_START) + i * 86400000)
-    .toISOString()
-    .slice(0, 10);
+const describe = (p: Puzzle): string => {
+  const { oneWay, closures, ...plain } = p;
+  const twist =
+    oneWay || closures
+      ? ` · ${solve(plain)!.length - 1} without twists`
+      : '';
+  return `${p.title} (${p.difficulty}): ${validate(p)}/${p.budget}${twist} · ${solve(p)?.join(' → ')}`;
+};
+
+for (const [i, p] of puzzles.entries())
   console.log(
-    `${date} #${p.id} ${p.title}: ${validate(p)}/${p.budget} · ${solve(p)?.join(' → ')}\n  ${p.note}`
+    `${dateFor(i)} #${p.id} ${themeFor(i).name} · ${describe(p)}\n  ${p.note}`
   );
-}
+for (const p of levels)
+  console.log(
+    `Level ${p.level} ${chapterFor(p.level ?? 1).name} · ${describe(p)}`
+  );
 console.log(
   'Original:',
   validate(original),
@@ -25,5 +42,5 @@ console.log(
   solve(puzzles[0]!, 'J')!.length - 1
 );
 console.log(
-  `Coverage: ${SCHEDULE_START} through ${new Date(Date.parse(SCHEDULE_START) + (puzzles.length - 1) * 86400000).toISOString().slice(0, 10)} inclusive. No cycling.`
+  `Coverage: ${SCHEDULE_START} through ${dateFor(puzzles.length - 1)} inclusive, plus ${levels.length} levels.`
 );

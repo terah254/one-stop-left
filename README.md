@@ -1,150 +1,155 @@
 # One Stop Left
 
-**Daily errands. Tight moves. One matatu map.**
+**A new matatu route puzzle every day, with a new twist through the week.**
 
-A small, untimed daily route-planning game inspired by Nairobi's matatu culture. Follow the connections, finish the errands, and compare your move count in the Reddit thread. The maps are fictional, not real transport advice.
+One Stop Left is an untimed daily route puzzle for Reddit, inspired by Nairobi's matatu culture. Plan a route, finish every errand, then see which lines other riders used. The maps are fictional, not real transport advice.
 
 ## Play
 
-1. Start at **Terminus**, marked **YOU**.
-2. Tap a connected stop. **Each connection costs one move**, in either direction. Stops marked **+** are available.
-3. Visit every **★ errand stop** in any order. They turn **✓** automatically.
-4. Finish within the displayed move budget. You do not need to return to Terminus.
-5. Undo reverses the last trip, including errand completion. Retry starts the same puzzle again.
+1. You start at **Terminus**. Tap a glowing stop to ride there. **Each line costs one move.**
+2. Visit every **★ errand** in any order before you run out of moves. You do not need to return to Terminus.
+3. **Arrow lines** only run one way. **Numbered lines** close after that many moves, and Undo reopens them.
+4. Earn up to three stars: finish, use the shortest route, and never use Undo or Retry.
 
-No timer. Optional two-errand practice teaches the first tap. Your conductor avatar rides between stops so the current position is always visible. Before the first move, **Exact Route mode** can reduce the budget to the solver minimum and hide `GO`/active-line hints. A win shows moves used and the shortest possible count. “Compare in the Reddit thread” reveals selectable, spoiler-free result text and a Devvit-powered discussion link. Nothing is posted automatically.
+Practice teaches the first tap. **Exact Route mode** cuts the budget to the minimum and hides the hints.
 
-The punched ride ticket tracks each move. Traveled connections and an expandable **Your route so far** log help you understand detours. Completed rides receive a score receipt with a **Shortest route** stamp when optimal; results receive keyboard focus so they are immediately discoverable on mobile. **Copy result** copies only the spoiler-free message, with selectable text if clipboard access is blocked.
+## The week
+
+| Day | Theme |
+| --- | --- |
+| Mon | Monday Commute |
+| Tue | Transfer Tuesday |
+| Wed | **One-Way Wednesday**: arrow lines run one way |
+| Thu | Long-Haul Thursday |
+| Fri | **Rush-Hour Friday**: lines close during your ride |
+| Sat | Full-House Saturday: four errands, no spare moves |
+| Sun | Sunday Showdown: the toughest map of the week |
+
+## Conductor's Run: 30 levels
+
+These levels are separate from the daily routes and can be played at any time. Finish one to unlock the next.
+
+| Levels | Chapter | What's new |
+| --- | --- | --- |
+| 1–6 | First Gear | Route planning on 9 stops |
+| 7–12 | One Way | Arrow lines; always going to the nearest errand no longer works |
+| 13–18 | Rush Hour | Closing lines on 12 stops |
+| 19–24 | Crosstown | Arrows and closing lines together, with 5 errands |
+| 25–30 | Last Matatu | 16 stops, 6 errands and up to 14 moves |
+
+Difficulty rises at every step. Tests check that random legal moves are less likely to win each level than the one before, and that the shortest route never gets shorter. Levels 1 and 2 allow one spare move. The rest allow none.
+
+## Made for Reddit
+
+- **Where everyone rode:** after you win, a map shows the share of riders who used each line and names your rarest one. The server sends it only after checking a winning route, so it cannot spoil the puzzle early.
+- **A post for each day:** every daily post keeps its own route and comments, with a pinned discussion prompt. The main post always opens today's route.
+- **Spoiler-free sharing:** share an emoji pattern with no stop names. Nothing is posted for you.
+- **Streaks and a season ticket:** signed-in players build a daily streak. Everyone can replay past routes for stars. Future routes stay locked.
+- **No account needed:** logged-out players can play every open route.
 
 ## Deployment status
 
-Uploaded privately as app **`one-stop-left`** (version **0.0.1**) and installed once to the public test subreddit **r/one_stop_left_dev** (public, 2 members on November 24, 2026). The app has **not** been sent for publishing review.
+**The version described here has not been uploaded to Reddit yet.** Version **0.0.1** is an earlier build, installed in **r/one_stop_left_dev** (public, 2 members on November 24, 2026). The app has **not** been sent for publishing review.
 
 | Link | Status |
 | --- | --- |
 | Source repository | https://github.com/terah254/one-stop-left |
 | Devvit app listing | https://developers.reddit.com/apps/one-stop-left |
 | Public test subreddit | https://www.reddit.com/r/one_stop_left_dev/ |
-| Exact public playable post | https://www.reddit.com/r/one_stop_left_dev/comments/1y49g7g/one_stop_left_three_errands_six_moves_one_matatu/ |
-| Independent-account access | **Pending real Reddit test outside the development account** |
+| Main playable post | https://www.reddit.com/r/one_stop_left_dev/comments/1y49g7g/one_stop_left_three_errands_six_moves_one_matatu/ |
+| Access from another account | **Not tested yet** |
 
-Local functionality is not proof of Reddit integration. Live launch, Redis, mobile/desktop layout and `navigateTo` still need independent verification. See [SUBMISSION.md](SUBMISSION.md), [docs/VERIFICATION.md](docs/VERIFICATION.md), and [docs/PLAYTEST.md](docs/PLAYTEST.md).
+Local tests do not prove that Reddit features work. Redis, daily posts, the pinned comment, sharing and expanded view still need testing on Reddit. See [SUBMISSION.md](SUBMISSION.md), [docs/VERIFICATION.md](docs/VERIFICATION.md) and [docs/PLAYTEST.md](docs/PLAYTEST.md).
 
 ## Setup
 
-Based on Reddit's official [Devvit Web React starter](https://github.com/reddit/devvit-template-react), with React 19, TypeScript, Vite, Hono and Devvit 0.15.4. This version of the actual starter uses Hono REST endpoints, not tRPC.
+This project is based on Reddit's [Devvit Web React starter](https://github.com/reddit/devvit-template-react). It uses React 19, TypeScript, Vite, Hono and Devvit 0.15.4, with Hono REST endpoints rather than tRPC.
 
-Use **Node 24.18+** (development environment: 24.21.0).
+Use **Node 24.18+**.
 
 ```sh
 npm ci
-npm run type-check
-npm run lint
-npm test
-npm run validate:puzzles
-npm run build
-```
-
-Or run every release check, including Chromium:
-
-```sh
+npx playwright install chromium
 npm run verify
 ```
 
-### Local UI preview
+`verify` runs type checks, lint, unit tests, puzzle checks, browser tests and the production build.
+
+### Local preview
 
 ```sh
 npm run preview:local
 ```
 
-Open the printed local URL plus `/game.html`. Vite chooses another port if 5173 is occupied. This is explicitly labelled a local preview; it does not exercise Reddit APIs.
+Open the printed URL followed by `/game.html` or `/splash.html`. The preview does not connect to Reddit. These options only work in the preview:
 
-Development-only fixtures:
+- `/game.html?date=2026-12-07`: opening route
+- `/game.html?date=2026-12-09`: first one-way route
+- `/game.html?date=2026-12-11`: first rush-hour route
+- `/game.html?date=2027-01-03`: final Expert route
+- `/game.html?server`: use API responses, for browser tests
 
-- `/game.html?date=2026-12-07` — opening puzzle
-- `/game.html?date=2026-12-21` — first Hard challenge
-- `/game.html?date=2026-12-30` — final Expert challenge
-- `/game.html?server` — use API responses (for browser-test mocks)
-
-Production builds ignore these fixture parameters. Never use fixture footage as evidence of a functioning Reddit post.
-
-### Browser checks
-
-```sh
-npx playwright install chromium
-npm run test:browser
-```
-
-The suite starts a separate local preview on port 5181 and covers actual controls, all maps, 320/390/1280px widths, light/dark schemes, keyboard input, reduced-motion preference, refresh, mocked API errors and midnight rollover. Screenshots go to `test-results/`. Reddit authentication, Redis, expanded mode and `navigateTo` still need live verification.
+Never present the local preview as the game running on Reddit.
 
 ## Run on Reddit
 
-Read the current [quickstart](https://developers.reddit.com/docs/quickstart), [CLI](https://developers.reddit.com/docs/guides/tools/devvit_cli), and [playtest guidance](https://developers.reddit.com/docs/guides/tools/playtest).
+See the current [quickstart](https://developers.reddit.com/docs/quickstart), [CLI guide](https://developers.reddit.com/docs/guides/tools/devvit_cli) and [playtest guide](https://developers.reddit.com/docs/guides/tools/playtest).
 
-1. Register the app at https://developers.reddit.com/new with your Reddit developer account. Choose React. If using an initialization code, follow the wizard's `npx devvit init <code>` instruction in this existing project; preserve the implemented source. Do not use `--force` to replace it.
-2. Confirm the registered app slug in `devvit.json` and `package.json`.
-3. Authenticate:
-
-   ```sh
-   npm run login
-   npx devvit whoami
-   ```
-
-4. Create or choose a **public** test subreddit you moderate with **fewer than 200 members**. The CLI's automatically generated test subreddit is normally **private**, so it does not meet our chosen public-access acceptance test.
-5. Upload and install (replace `YOUR_TEST_SUBREDDIT`):
+1. Log in with `npm run login`, then check the account with `npx devvit whoami`.
+2. Use a **public** subreddit that you moderate and that has **fewer than 200 members**.
+3. Upload and install the app:
 
    ```sh
    npm run deploy
-   npx devvit install YOUR_TEST_SUBREDDIT
-   npm run dev -- YOUR_TEST_SUBREDDIT
+   npx devvit install one_stop_left_dev
    ```
 
-   `deploy` type-checks, lints and calls `devvit upload`; Devvit runs the configured Vite build. `dev` runs `devvit playtest`.
-6. Installation triggers creation of an Interactive Post. If another is needed, use the subreddit menu **Create One Stop Left**. Save the **exact post permalink**, not only the live-reload `?playtest=` URL.
-7. Open that permalink on mobile and desktop. Launch the game, complete a route, refresh, undo, retry, and open the result discussion.
-8. Stop the playtest watcher before finalizing the build. Upload and install the final version, then verify the same public permalink from an account outside the development team, without moderator privileges or a playtest query.
-9. Record the real URLs and version in `SUBMISSION.md` and keep the post available through **2026-12-17 02:00 UTC / 05:00 EAT**.
+4. The first install creates the main post. Moderators can make another from the subreddit menu with **Create One Stop Left**.
+5. From December 7, the scheduled task creates a post each day and tries to pin a comment on it. It runs at one minute past every hour.
+6. Test the main post on mobile and desktop, then from an account that is not a developer or moderator. Do not use a `?playtest=` link.
+7. Record the installed version and results in `SUBMISSION.md`. Keep the post available until **2026-12-17 02:00 UTC / 05:00 EAT**.
 
-**Do not run `devvit publish` during this hackathon.** Organizers explicitly request upload/playtest rather than app publishing review. Final Devpost submission belongs to the entrant.
+**Do not run `devvit publish` during the hackathon.** The organizers ask entrants to upload and playtest without submitting the app for review.
 
-## Daily schedule and persistence
+## Daily schedule and saved data
 
-- One global boundary: **00:00 UTC** (03:00 EAT).
-- The server supplies the initial date. A mounted session keeps that puzzle through midnight; a banner lets the player intentionally open the new day.
-- Refresh opens today's puzzle. Route storage keys include player, date and puzzle identity, so yesterday's completed result cannot become today's result.
-- **24 authored puzzles, no cycling:** December 7–30, 2026 inclusive. The opening 14 maps use the original three-errand, six-move format. The 10-map challenge run adds four errands, exact 7–8 move solutions and Hard/Expert labels.
-- Every challenge has at least one plausible first move that makes the budget impossible, while another opening still has an exact-budget solution. Unit tests verify those traps with the solver.
-- Before December 7 the opening map is explicitly labelled a pre-launch preview. After December 30 a season-finished message appears, with practice still available. Add fresh puzzles before extending the season; no silent repeats.
-- Device storage saves immediately where available. Signed-in players additionally save validated routes in subreddit-scoped Devvit Redis, expiring after seven days. Guest play does not require an app account.
-- Save errors do not stop play. Old sessions can finish locally; cloud writes expire 48 hours after their puzzle's UTC midnight.
-- The local route takes precedence over the cloud copy on the same device. This is refresh protection, not a multi-device synchronization guarantee. App updates change Devvit iframe origins and can clear local storage; Redis is the update-resistant fallback.
+- Routes change at **00:00 UTC** (03:00 EAT). An open ride stays on screen until the player chooses the new route.
+- **28 routes run from December 7, 2026 to January 3, 2027**, with no repeats. Before launch, the first route is labelled as a preview. After the last day, every route stays open in the season ticket.
+- Redis records each date before its post is created, so each day gets at most one post. If Reddit rejects a post, the next hourly run tries again.
+- Rides save on the device. Signed-in rides also save to Redis for 30 days. Daily totals, stars and streaks expire after 90 days without an update.
+- The server replays every submitted route against the rules. Each signed-in player counts once per day, using their first recorded finish. Logged-out rides are not counted.
+- Undo and Retry counts come from the player's device, so the third star is for fun and not a secure competitive score.
+- Only finishing today's route extends a streak. Archive rides earn stars.
+- Unfinished level rides save only on the device. Signed-in players' level stars also save to Redis after the server checks the winning route. Levels do not affect daily streaks.
+- The level order is locked in the game, but the server does not enforce it.
 
-## Puzzle authoring and validation
+## How the maps are made and checked
 
-`src/shared/puzzles.ts` contains hand-authored stops, coordinates, connections, errands, budgets and design notes. `src/shared/solver.ts` uses breadth-first search over **(current stop, completed-errand bitmask)**.
+The three-errand daily maps were drawn from scratch. A computer search suggested networks for the four-errand daily maps, and the final set was chosen for misleading first moves, variety and clear layouts. `scripts/find-levels.ts` found and selected the 30 level networks using fixed rules and seed 2026. The titles and chapters were added afterwards. No maps are generated while you play.
 
-```sh
-npm run validate:puzzles
-```
+`src/shared/solver.ts` uses breadth-first search over the current stop, finished errands and, while lines can still close, moves used. Tests also check that:
 
-This prints optimal routes for developers. Solutions are never displayed during normal play; only the minimum count appears after a win. Unit tests independently enumerate all legal paths up to the budget, compare minima, and test route restoration and undo for each transition.
+- a separate search of all legal positions gives the same shortest length as the solver
+- levels get harder at every step, and each type of twist in a level makes its best route longer
+- each of the 18 Hard and Expert daily maps has no spare moves and at least one losing first move
+- each one-way or rush-hour twist makes the shortest route longer than it would be without the twist
+- both twists and an Expert map appear during judging
 
-The supplied first graph was checked rather than assumed: **Market-first 5, Junction-first 7**. The revised opening keeps the seven named stops but changes connections so **Junction-first 6, Market-first 7**. See [design review](docs/PUZZLES.md).
+Run `npm run validate:puzzles` to see the solutions. The [puzzle review](docs/PUZZLES.md) also contains spoilers.
 
 ## Project structure
 
-- `src/client/game.tsx` — daily/practice flow, map, results and device persistence
-- `src/client/components/PlayerAvatar.tsx` — original moving conductor token
-- `src/client/splash.tsx` — lightweight Reddit inline entry; expands to `game`
-- `src/server/routes/api.ts` — server UTC date, player context and validated Redis saves
-- `src/server/core/post.ts` — supported Interactive Post creation
-- `src/shared/game.ts` — pure rules and saved-route validation
-- `src/shared/puzzles.ts`, `solver.ts` — content and shortest-path search
-- `tests/` — browser flow checks
-- `docs/` — rules audit, puzzle review, playtest protocol and verification ledger
+- `src/client/game.tsx`: loading, saving and the main game screen
+- `src/client/components/`: map, result card, community map, season ticket and avatar
+- `src/client/splash.tsx`: feed view showing the day's actual map
+- `src/server/routes/`: game API, hourly post task, install trigger and moderator menu
+- `src/server/core/`: community totals, streaks and post creation
+- `src/shared/`: game rules, puzzles, solver and shared data types
+- `tests/`: browser tests
+- `docs/`: rules review, puzzle review, playtest plan and test records
 
 ## Rights and credits
 
-Maps, layout, copy and CSS/SVG transit graphics were created for this project. System fonts only; no downloaded art, music, photographs or real operator branding is used. The official starter's BSD-3-Clause notice is retained in `LICENSE`. See [ASSETS.md](ASSETS.md) for dependency and asset provenance.
+The maps, layout, text, CSS/SVG artwork and code-made sound effects were created for this project. It uses system fonts and has no downloaded artwork, music, photos or real operator branding. The starter's BSD-3-Clause notice is in `LICENSE`. See [ASSETS.md](ASSETS.md) for details.
 
-This project was developed with AI coding assistance under the entrant's game brief. No runtime AI is used and no player study or engagement result is claimed.
+This project was developed with AI coding assistance from the entrant's game brief. The game does not use AI while it runs. No player study or engagement results are claimed.

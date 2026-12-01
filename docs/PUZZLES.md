@@ -1,58 +1,82 @@
-# Puzzle design review — developer spoilers
+# Puzzle review (spoilers)
 
-All maps are original authored graphs. The opening run uses a six-move budget and three errands; the challenge run adds four errands and exact seven- or eight-move budgets. Review below is a developer/solver review, **not a human playtest**. The ordering includes breathing-space days before a deliberately difficult final run.
+This is a solver and developer review, **not a player test**. Run `npm run validate:puzzles` for a sample shortest route and the design note for every map.
 
-## Opening-map correction
+## How the season works
 
-The requested original connections give:
+The season has four weeks, each running from Monday to Sunday. Every weekday has a theme, so players know what kind of puzzle is coming without seeing the map.
 
-- Market first: Terminus → Market → Clinic → Junction → Depot → Library, **5**.
-- Junction first: shortest **7**.
+Judges score entries from December 9 to 17 UTC. The earlier schedule saved every Hard and Expert map for December 21 or later, after judging. The new schedule shows One-Way on December 9, Rush Hour on December 11, Hard on December 12 and Expert on December 13. A test checks that both twists and an Expert map stay in that window.
 
-That contradicted the intended temptation. The original is retained as a regression fixture. The shipped opening connections are:
+Four maps with at least two spare moves were removed: Along the line, Across the yard, Two bridges and The long way home.
 
-`Terminus–Market, Terminus–Junction, Market–Junction, Market–Depot, Depot–Clinic, Clinic–Park, Junction–Library`.
+## Calendar
 
-The optimal route is Terminus → Junction → Library → Junction → Market → Depot → Clinic, **6**. Starting at Market needs **7**, even with optimal subsequent choices. The unused Park makes the distinction between “visit all stops” and “finish errands” teachable.
+"Best / budget" is the fewest moves needed, then the moves allowed. "No twist" is the fewest moves needed if every line ran both ways and never closed.
 
-## Calendar and decisions
+| Date | # | Title | Difficulty | Best / budget | No twist |
+| --- | --- | --- | --- | --- | --- |
+| Mon Dec 7 | 001 | The Market temptation | Medium | 6/6 | |
+| Tue Dec 8 | 002 | Cross-town | Easy | 5/6 | |
+| Wed Dec 9 | 003 | Against traffic | Hard | 7/7 | 6 |
+| Thu Dec 10 | 004 | Bridge market | Medium | 6/6 | |
+| Fri Dec 11 | 005 | Beat the jam | Hard | 7/7 | 6 |
+| Sat Dec 12 | 006 | Fork in the road | Hard | 7/7 | |
+| Sun Dec 13 | 007 | Double back | Expert | 8/8 | |
+| Mon Dec 14 | 008 | Park and ride | Easy | 5/6 | |
+| Tue Dec 15 | 009 | End of the line | Easy | 5/6 | |
+| Wed Dec 16 | 010 | No way back | Hard | 7/7 | 6 |
+| Thu Dec 17 | 011 | Last connection | Medium | 6/6 | |
+| Fri Dec 18 | 012 | Last call for Clinic | Hard | 7/7 | 5 |
+| Sat Dec 19 | 013 | Bridge toll | Hard | 7/7 | |
+| Sun Dec 20 | 014 | No spare seat | Expert | 8/8 | |
+| Mon Dec 21 | 015 | One more transfer | Easy | 5/6 | |
+| Tue Dec 22 | 016 | Return ticket | Medium | 6/6 | |
+| Wed Dec 23 | 017 | Uphill only | Expert | 8/8 | 7 |
+| Thu Dec 24 | 018 | Hillside switchback | Expert | 8/8 | |
+| Fri Dec 25 | 019 | Depot shutdown | Expert | 8/8 | 6 |
+| Sat Dec 26 | 020 | Platform change | Hard | 7/7 | |
+| Sun Dec 27 | 021 | Depot decoy | Expert | 8/8 | |
+| Mon Dec 28 | 022 | Three corners | Easy | 5/6 | |
+| Tue Dec 29 | 023 | Branch office | Medium | 6/6 | |
+| Wed Dec 30 | 024 | The long loop | Expert | 8/8 | 6 |
+| Thu Dec 31 | 025 | Clinic loop | Expert | 8/8 | |
+| Fri Jan 1 | 026 | Final boarding | Expert | 8/8 | 6 |
+| Sat Jan 2 | 027 | Last bus east | Hard | 7/7 | |
+| Sun Jan 3 | 028 | Final transfer | Expert | 8/8 | |
 
-| UTC day | # | Title | Minimum | Design/review |
-| --- | --- | --- | --- | --- |
-| Dec 7 | 001 | The Market temptation | 6 | Clear a side branch before crossing town. Immediate nearby errand is a trap. |
-| Dec 8 | 002 | Along the line | 4 | Easy ring; compare directions. Spare moves let newcomers recover. |
-| Dec 9 | 003 | Return ticket | 6 | A necessary return from Market; committing to the long Library arm early loses efficiency. |
-| Dec 10 | 004 | Across the yard | 3 | Deliberate easy day. A visible three-errand chain and an unproductive lower corridor. |
-| Dec 11 | 005 | Two bridges | 4 | Eastern loop versus diagonal Park approach. Moved Park west to avoid a line passing through unrelated Clinic. |
-| Dec 12 | 006 | The long way home | 4 | Market acts as a transfer; decide which errand branch to finish on. |
-| Dec 13 | 007 | Branch office | 6 | Three required arms; a bypass looks useful but costs more than returning through Junction. |
-| Dec 14 | 008 | Park and ride | 5 | Competing approaches to Library; avoid stranding Market at the far end. |
-| Dec 15 | 009 | Cross-town | 5 | Two plausible first errands; returning through Terminus can be as useful as the central connector. |
-| Dec 16 | 010 | One more transfer | 5 | Order Clinic before the terminal Library; test apparent scenic shortcut against Depot transfer. |
-| Dec 17 | 011 | End of the line | 5 | Finish on the Library spur rather than paying to leave it. Covers the final two UTC judging hours. |
-| Dec 18 | 012 | Three corners | 5 | Wide perimeter and central spoke; optimal route ends at an outer errand. |
-| Dec 19 | 013 | Bridge market | 6 | Eight-stop network; Bridge links competing eastern/western errand orders. |
-| Dec 20 | 014 | Last connection | 6 | Nine-stop network; reject hillside detour in favor of the eastern Library link. |
-| Dec 21 | 015 | Rush-hour fork | 7/7 | Hard. Depot first costs two extra rides; Junction is the only viable opening. |
-| Dec 22 | 016 | Bridge toll | 7/7 | Hard. Bridge is a one-move opening trap; the centre must be threaded first. |
-| Dec 23 | 017 | No spare seat | 8/8 | Expert. Four errands, repeated Junction transfers and no recovery move. |
-| Dec 24 | 018 | Hillside switchback | 8/8 | Expert. The lower errands impose an order; Depot first adds a move. |
-| Dec 25 | 019 | Platform change | 7/7 | Hard. Bridge is productive while the visually central Depot is a two-move trap. |
-| Dec 26 | 020 | Double back | 8/8 | Expert. The correct route revisits Depot; Junction first needs ten moves. |
-| Dec 27 | 021 | Last bus east | 7/7 | Hard. Clear the northern pair before entering the Clinic–Park link. |
-| Dec 28 | 022 | Clinic loop | 8/8 | Expert. Enter the Clinic loop from the wrong side and the route needs nine. |
-| Dec 29 | 023 | Depot decoy | 8/8 | Expert. Depot is the correct opening, but its obvious first exit is not. |
-| Dec 30 | 024 | Final transfer | 8/8 | Expert. Bridge first wins exactly; Depot first needs ten moves. |
+## The opening map
 
-The maps differ in edge topology, required-order decisions, backtracking, terminal branches and route lengths, not merely labels. Challenge maps rotate the network layout for visual variety and add a fourth required stop. All retain familiar names for scanability. Every required stop and every optional stop is reachable. No self-loops, duplicate edges or unknown endpoints are allowed.
+The first version was meant to make Market a tempting mistake. The solver found the opposite: starting at Market took 5 moves, while starting at Junction took 7. In the redrawn map, Junction takes 6 moves and Market takes 7, which is over the budget. The original map is still used in tests.
 
-## Review process
+## How the harder maps were chosen
 
-1. Run `npm run validate:puzzles` for BFS minima and sample optimal routes.
-2. Run `npm test` for independent bounded path enumeration and invariants.
-3. Run `npm run test:browser` for every rendered puzzle and responsive layouts.
-4. Inspect line crossings: a white/paper-colored casing indicates overpasses; **only named stops connect**. No connection may pass through an unrelated stop's touch target.
-5. Give five first-time players the public Reddit post. Record hesitation, wrong assumptions and retry intent in `PLAYTEST.md`.
-6. Revalidate after each graph change and update this table, demo route and tests. Do not claim the difficulty curve is player-validated until those sessions occur.
+A computer search suggested networks for the 18 four-errand maps. The final maps were chosen by reviewing those results, and then given titles, layouts and places in the season. Tests require each map to have:
 
-Authored content ends December 30. There is no automatic cycling or runtime generated filler.
+- no spare moves
+- at least one first move that can win and one that cannot
+
+For one-way and rush-hour maps, the twist must also make the shortest route longer. Lines do not cross on these eight maps, so arrows and countdowns never overlap.
+
+## Conductor's Run
+
+`src/shared/levels.ts` contains 30 levels in five chapters. `scripts/find-levels.ts 2026` found and selected the networks. Their titles and chapters were added afterwards.
+
+Difficulty is based on the chance that random legal moves win within the budget. It is a consistent measure, but **not proof of how hard people will find each level**. The score is the negative base-2 logarithm of that chance, so one extra point halves the odds. It rises from 3.5 on level 1 to 18.1 on level 30.
+
+Tests use the game's own rules, not the search script, to check that:
+
+- the chance of winning at random falls at every level
+- the shortest route never gets shorter, going from 4 to 14 moves
+- levels 1 and 2 have one spare move, and the rest have none
+- every level has a first move that can win and one that cannot
+- from level 7, always going to a nearest unfinished errand cannot win, even when ties are broken in the best way
+- each type of twist in a level makes the shortest route longer
+- lines never cross and only join neighbouring stops
+
+## Checks
+
+1. `npm run validate:puzzles` checks each map and prints a shortest route.
+2. `npm test` compares the solver with separate searches of all legal play and checks the levels, the schedule, themes, twists and first moves. It also checks that lines do not pass through other stops.
+3. `npm run test:browser` completes every map using the real controls and checks phone and desktop layouts.
+4. Five first-time players still need to test the game. Do not describe the difficulty as player-tested until their sessions are recorded in `PLAYTEST.md`.

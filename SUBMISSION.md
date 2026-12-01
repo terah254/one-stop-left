@@ -4,33 +4,39 @@
 
 **One Stop Left**
 
-**Three errands. Six moves. One matatu map.**
+**A new matatu route puzzle every day, with a new twist through the week.**
 
 ## English project description
 
 ### Inspiration
 
-One Stop Left turns the everyday question “Which errand should I do first?” into a compact daily route-planning puzzle. Inspired by Nairobi's matatu culture, its fictional transit maps give a familiar journey a small strategic twist: the nearest errand may be the wrong first stop.
+Which errand should you do first? One Stop Left turns that everyday question into a daily puzzle inspired by Nairobi's matatu culture. The nearest errand is often the wrong place to start.
 
 ### How to play
 
-Start at Terminus and tap connected stops while a conductor avatar travels around the map. Every connection costs one move, in either direction. Visiting a starred stop completes that errand automatically. Finish every errand within the displayed budget; there is no timer and no need to return to the start. Undo restores the exact previous route and errands. Retry lets you explore another order. Optional practice teaches the first tap on a tiny map, while Exact Route mode removes spare moves and visual ride hints for experienced players.
+Guide a conductor from stop to stop and finish every errand before you run out of moves. Each line costs one move, and there is no timer. Earn one star for finishing, one for using the shortest route, and one for never using Undo or Retry. The puzzle and its controls are designed to fit on one phone screen. A short practice route teaches the first tap, and Exact Route mode removes spare moves and hints.
 
 ### A fresh daily route
 
-The game contains twenty-four authored puzzles scheduled for December 7–30, 2026. Everyone gets the same map at 00:00 UTC. The opening run uses three errands and six moves; the final ten Hard/Expert maps add a fourth errand, exact seven- or eight-move routes, and first-move traps. Maps introduce loops, branch returns, competing approaches and choices about which errand to finish on. An open session retains its original puzzle through midnight. Every map is checked by a shortest-path solver; a win shows your move count alongside the shortest possible count, without revealing a solution during play.
+The season has 28 different routes, and every weekday has its own theme. On **One-Way Wednesday**, arrow lines only run in one direction. On **Rush-Hour Friday**, lines count down and close while you ride. Saturday has four errands and no spare moves, and Sunday is the toughest map of the week. Each twist changes the best answer: our tests check that every one-way and rush-hour map has a longer shortest route than the same map without its twist. Missed a day? The season ticket keeps past routes open and shows which themes are coming next.
 
-### The Reddit conversation
+### 30 levels that keep getting harder
 
-The game is packaged as a Devvit Interactive Post with a lightweight launch view and an expanded playable map. The result screen offers a spoiler-free message and a discussion link for the same post. Players choose whether to copy their count and join the conversation. No result is posted automatically. Comparing routes gives the thread a concrete question: did rushing straight to Market actually save a move?
+The **Conductor's Run** is ready to play at any time. It starts with small maps, then adds arrow lines, closing lines and finally both together on a 16-stop network with six errands. From level 7, always going to the nearest errand never works. We also measured the difficulty: random legal moves are less likely to win each level than the one before, falling from about 1 in 11 on level 1 to about 1 in 280,000 on level 30.
+
+### Made for Reddit
+
+After you win, **Where everyone rode** shows how many riders used each line and names your rarest one. It gives the comments something specific to discuss: who found the unusual route, and which line fooled people? The server checks a winning route before sending this map, so it cannot spoil the puzzle early.
+
+The app is built to create a post for each day, keeping that day's route, comments and discussion prompt together. The feed shows the day's real map before you tap. You can share an emoji result with no stop names, build a daily streak, or play without logging in. Nothing is posted for you.
 
 ### How it was built
 
-We used Reddit's official Devvit Web React starter, TypeScript, Vite and Hono. Pure route rules power the game and tests. Breadth-first search tracks both position and completed errands; a separate exhaustive path check verifies the minimums within each budget. CSS and SVG create the original transit-map identity. Device storage supports refresh, with validated Redis saves for signed-in Reddit players. The UI supports large touch targets, keyboard input, light/dark preferences and reduced motion. There is no runtime AI, monetization, account setup or leaderboard.
+We used Devvit Web, React, TypeScript, Hono, Redis and Devvit's scheduler. The same rules run in the game, on the server and in the tests. The server replays each submitted route and counts each signed-in player once per day. The solver tracks your stop, finished errands and, on rush-hour maps, the number of moves used. Separate searches confirm its answers. A computer search suggested networks for the harder daily maps, and we chose the final set. For the 30 levels, a search script found and selected the networks using fixed difficulty rules, and separate tests check the results. The SVG artwork and short sound effects are made in code, and sound is off until you turn it on. The game supports keyboards, screen readers, dark mode and reduced motion.
 
 ### The hardest design problem
 
-The original opening graph failed its own intended lesson: the solver found Market-first took five moves, while Junction-first needed seven. We changed the connections and checked them again. In the revised graph, clearing the Library branch first succeeds in six moves; starting at Market needs seven. That turned a claimed route-choice twist into a verifiable one. The second challenge was making transfers unambiguous on a small screen, with explicit available-stop markers and a rule that lines connect only at named stops.
+Our first map taught the wrong lesson. The nearest errand was meant to be a trap, but our solver showed it was the best first move. We redrew the map so that the obvious start now takes one move too many. We then held the twists to the same standard: if the arrows or closing lines did not make the best route longer, the map did not make the season.
 
 **Deployment/playtest status before pasting:** Code and local tests are implemented; live Reddit integration and five-person playtesting are still pending. Do not present these as completed outcomes. Replace this status with actual deployment and verification facts before final submission. AI coding assistance was used; original design direction came from the entrant.
 
@@ -41,7 +47,7 @@ The original opening graph failed its own intended lesson: the solver found Mark
 | Devvit app listing | https://developers.reddit.com/apps/one-stop-left |
 | Public test subreddit | https://www.reddit.com/r/one_stop_left_dev/ — public, 2 members on November 24, 2026 |
 | Exact public playable Reddit post | https://www.reddit.com/r/one_stop_left_dev/comments/1y49g7g/one_stop_left_three_errands_six_moves_one_matatu/ |
-| Installed version | 0.0.1 (1 install) |
+| Installed version | **PENDING RE-UPLOAD.** Reddit has 0.0.1, an older build without one-way lines, rush hour, community maps, streaks or daily posts. |
 | Independent account verification | **PENDING — account outside the development team** |
 | Optional public source repository | https://github.com/terah254/one-stop-left |
 | Optional public video | **PENDING RECORDING / UPLOAD** |
@@ -50,18 +56,17 @@ Do not submit placeholders.
 
 ## Optional demo — 50-second shot list and voiceover
 
-Record actual gameplay on the **public Reddit post**, preferably before December 8 when #001 is available (pre-launch preview or December 7). Keep Reddit chrome visible in the opening shot. Do not record the localhost preview as a Reddit demo.
+Record real gameplay on the **public Reddit post** after uploading the current build. Route #001 is available as a preview now and runs on December 7. One-Way opens on December 9 at 00:00 UTC, only two hours before submissions close, and Rush Hour opens on December 11. To show both twists on Reddit before then, play the levels: arrows start at level 7 and closing lines at level 13. Label any clip from the local preview clearly.
 
 | Time | Shot | Voiceover |
 | --- | --- | --- |
-| 0–7s | Start inside the Reddit post's playable map. Show Terminus, three errand chips and six moves. | “Three errands. Six moves. One matatu map. This is One Stop Left, a daily puzzle you play right here on Reddit.” |
-| 7–15s | Tap Market; show the move counter. Briefly follow toward Library, then retry. | “Market is right next door. Tempting. But the first errand isn't always the best first move.” |
-| 15–28s | Retry; take Terminus → Junction → Library → Junction. Pause on the Library checkmark. | “Let's clear the Library branch first. Every connection costs one move. Errands check themselves off, and undo lets you rethink a turn.” |
-| 28–36s | Tap Market → Depot → Clinic. | “Now cross to Market, transfer at Depot, and finish at Clinic. All three errands, exactly six moves.” |
-| 36–44s | Hold the win card and shortest count. Open the comparison panel. | “The result shows the shortest possible count. Share your score without spoiling the route.” |
-| 44–50s | Open the actual Reddit discussion; end on the game's name and UTC reset caption. | “Did you rush to Market too? Compare in the thread. Tomorrow, a new map at midnight UTC.” |
+| 0–6s | Show the real map in the Reddit feed, then tap **Ride this route**. | “This is One Stop Left, a new matatu puzzle every day on Reddit.” |
+| 6–14s | On #001, go to Market first and run out of moves. | “Market is right there. It's also a trap.” |
+| 14–28s | Retry: Junction, Library, Junction, Market, Depot, Clinic. | “Clear the Library first, then cross town. Three errands in exactly six moves.” |
+| 28–40s | Show the stars, emoji result and real community map. | “Now see where everyone rode, and which of your lines was the rarest.” |
+| 40–50s | Open a level with arrows and closing lines (19 or later), then show the level list. | “Lines can run one way or close as you ride. Play a new route each day, plus 30 levels that keep getting harder.” |
 
-Approximately 125 words; rehearse at a comfortable pace to stay within 45–55 seconds. Show real actions and actual results. If recording a later daily map, adapt the route and score honestly; do not alter the production date for judges.
+Show only real results. The community map needs at least two signed-in finishers, so ask testers to play before you record. Do not change the live game's date for judges.
 
 Public video URL: **[PENDING]**. Rules say video is optional, should be under one minute, and if supplied must be public on YouTube, Vimeo, Facebook Video or Youku.
 
@@ -73,7 +78,9 @@ Public video URL: **[PENDING]**. Rules say video is optional, should be under on
 - [x] Root README describes game, controls and setup.
 - [x] English description and title drafted above.
 - [ ] Confirm personal/team eligibility against official rules; original project, not a port.
-- [x] Registered slug `one-stop-left`; version 0.0.1 uploaded and installed. Re-upload after playtest fixes.
+- [x] Registered slug `one-stop-left`.
+- [ ] **Upload the current build and install it in r/one_stop_left_dev.** Reddit still has the older 0.0.1.
+- [ ] On December 7, check that the first daily post and its pinned comment appear.
 - [x] Supply actual app listing URL.
 - [x] Supply actual public subreddit URL and exact playable post URL.
 - [x] Verify subreddit is public and has fewer than 200 members (2 members on November 24, 2026).
