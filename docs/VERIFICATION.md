@@ -69,14 +69,15 @@ Verified November 29, 2026 with `npm run verify` (exit code 0). Earlier sections
 - Earlier runs had test failures: two time limits, one wrong badge order and one heading search that matched two headings. The tests were corrected, and the final full run passed.
 - A code review found that large maps were solved repeatedly after a win. The solver now skips repeated positions and remembers each map's shortest length. This has not been timed on a phone.
 
-The browser tests use mock server responses. **These features have not been tested on Reddit:** Redis totals, stars and streaks, the rider map, hourly daily posts, pinned comments, sharing, the login prompt and the server's route checks. Reddit still has version 0.0.1, which does not include them.
+The browser tests use mock server responses. **These features have not been tested on Reddit:** Redis totals, stars and streaks, the rider map, hourly daily posts, pinned comments, sharing, the login prompt and the server's route checks. Version 0.0.2, installed on December 1, includes them, but they still need testing there.
 
 ## Real Reddit — PARTIALLY VERIFIED
 
 Verified November 24, 2026, as u/Late-Towel-5495:
 
 - [x] App registered and uploaded — slug `one-stop-left`, version 0.0.1, 1 install. https://developers.reddit.com/apps/one-stop-left
-- [x] Public test subreddit selected and member count checked — r/one_stop_left_dev, public, 2 members.
+- [ ] Public test subreddit. **Correction, December 1:** r/one_stop_left_dev is private. A logged-out browser showed "r/one_stop_left_dev is private" instead of the post. The November 24 check used `over18`, which only shows whether a subreddit is marked adult. It also missed a 403 error from a logged-out request. The count of 2 members came from the same response and was correct then.
+- [x] Version 0.0.2 uploaded from commit `69109ab` and installed on December 1. `devvit list installs` shows `one-stop-left (v0.0.2)`. The new version has not been opened in a Reddit post.
 - [x] App installed — install count 1.
 - [x] Interactive Post created and public permalink recorded — https://www.reddit.com/r/one_stop_left_dev/comments/1y49g7g/one_stop_left_three_errands_six_moves_one_matatu/
 - [ ] Inline launch → expanded game

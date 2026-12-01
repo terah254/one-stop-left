@@ -45,9 +45,9 @@ Our first map taught the wrong lesson. The nearest errand was meant to be a trap
 | Field | Value |
 | --- | --- |
 | Devvit app listing | https://developers.reddit.com/apps/one-stop-left |
-| Public test subreddit | https://www.reddit.com/r/one_stop_left_dev/ — public, 2 members on November 24, 2026 |
+| Public test subreddit | **BLOCKED: PRIVATE on December 1, 2026.** https://www.reddit.com/r/one_stop_left_dev/ had 2 members on November 24. Judges cannot open the post until it is public. |
 | Exact public playable Reddit post | https://www.reddit.com/r/one_stop_left_dev/comments/1y49g7g/one_stop_left_three_errands_six_moves_one_matatu/ |
-| Installed version | **PENDING RE-UPLOAD.** Reddit has 0.0.1, an older build without one-way lines, rush hour, community maps, streaks or daily posts. |
+| Installed version | 0.0.2, installed December 1, 2026. **Not yet tested in the Reddit post.** |
 | Independent account verification | **PENDING — account outside the development team** |
 | Optional public source repository | https://github.com/terah254/one-stop-left |
 | Optional public video | **PENDING RECORDING / UPLOAD** |
@@ -79,11 +79,13 @@ Public video URL: **[PENDING]**. Rules say video is optional, should be under on
 - [x] English description and title drafted above.
 - [ ] Confirm personal/team eligibility against official rules; original project, not a port.
 - [x] Registered slug `one-stop-left`.
-- [ ] **Upload the current build and install it in r/one_stop_left_dev.** Reddit still has the older 0.0.1.
+- [x] Upload version 0.0.2 and install it in r/one_stop_left_dev (December 1, 2026).
+- [ ] Check that the main Reddit post opens the new version.
 - [ ] On December 7, check that the first daily post and its pinned comment appear.
 - [x] Supply actual app listing URL.
 - [x] Supply actual public subreddit URL and exact playable post URL.
-- [x] Verify subreddit is public and has fewer than 200 members (2 members on November 24, 2026).
+- [ ] **Make the subreddit public, then check it while logged out.** It was private on December 1. The earlier check was wrong.
+- [x] Check that the subreddit has fewer than 200 members (2 on November 24, 2026).
 - [ ] Verify a non-team, non-moderator account can open the normal permalink and play without developer help.
 - [ ] Verify mobile Reddit and desktop Reddit, launch, save/refresh and result discussion.
 - [ ] Complete all remaining required fields in the actual Devpost form.

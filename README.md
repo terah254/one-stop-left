@@ -49,13 +49,13 @@ Difficulty rises at every step. Tests check that random legal moves are less lik
 
 ## Deployment status
 
-**The version described here has not been uploaded to Reddit yet.** Version **0.0.1** is an earlier build, installed in **r/one_stop_left_dev** (public, 2 members on November 24, 2026). The app has **not** been sent for publishing review.
+Version **0.0.2** was uploaded and installed in **r/one_stop_left_dev** on December 1, 2026. **The subreddit is private, so outside players cannot open the game yet.** An earlier note saying it was public was wrong. The new version has not been tested in a Reddit post, and the app has **not** been sent for publishing review.
 
 | Link | Status |
 | --- | --- |
 | Source repository | https://github.com/terah254/one-stop-left |
 | Devvit app listing | https://developers.reddit.com/apps/one-stop-left |
-| Public test subreddit | https://www.reddit.com/r/one_stop_left_dev/ |
+| Test subreddit (**currently private**) | https://www.reddit.com/r/one_stop_left_dev/ |
 | Main playable post | https://www.reddit.com/r/one_stop_left_dev/comments/1y49g7g/one_stop_left_three_errands_six_moves_one_matatu/ |
 | Access from another account | **Not tested yet** |
 
