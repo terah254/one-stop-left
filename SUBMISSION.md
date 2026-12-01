@@ -45,9 +45,9 @@ Our first map taught the wrong lesson. The nearest errand was meant to be a trap
 | Field | Value |
 | --- | --- |
 | Devvit app listing | https://developers.reddit.com/apps/one-stop-left |
-| Public test subreddit | **BLOCKED: PRIVATE on December 1, 2026.** https://www.reddit.com/r/one_stop_left_dev/ had 2 members on November 24. Judges cannot open the post until it is public. |
+| Public test subreddit | https://www.reddit.com/r/one_stop_left_dev/ is public. The post page was checked while logged out after the change. It had 2 members on November 24. |
 | Exact public playable Reddit post | https://www.reddit.com/r/one_stop_left_dev/comments/1y49g7g/one_stop_left_three_errands_six_moves_one_matatu/ |
-| Installed version | 0.0.2, installed December 1, 2026. **Not yet tested in the Reddit post.** |
+| Installed version | 0.0.2, installed December 1, 2026. **Not confirmed working:** the game area was empty in a logged-out check. Test it with a logged-in account that is not a moderator. |
 | Independent account verification | **PENDING — account outside the development team** |
 | Optional public source repository | https://github.com/terah254/one-stop-left |
 | Optional public video | **PENDING RECORDING / UPLOAD** |
@@ -84,7 +84,7 @@ Public video URL: **[PENDING]**. Rules say video is optional, should be under on
 - [ ] On December 7, check that the first daily post and its pinned comment appear.
 - [x] Supply actual app listing URL.
 - [x] Supply actual public subreddit URL and exact playable post URL.
-- [ ] **Make the subreddit public, then check it while logged out.** It was private on December 1. The earlier check was wrong.
+- [x] Make the subreddit public, then open the post page while logged out.
 - [x] Check that the subreddit has fewer than 200 members (2 on November 24, 2026).
 - [ ] Verify a non-team, non-moderator account can open the normal permalink and play without developer help.
 - [ ] Verify mobile Reddit and desktop Reddit, launch, save/refresh and result discussion.

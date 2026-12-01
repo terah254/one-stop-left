@@ -76,8 +76,9 @@ The browser tests use mock server responses. **These features have not been test
 Verified November 24, 2026, as u/Late-Towel-5495:
 
 - [x] App registered and uploaded — slug `one-stop-left`, version 0.0.1, 1 install. https://developers.reddit.com/apps/one-stop-left
-- [ ] Public test subreddit. **Correction, December 1:** r/one_stop_left_dev is private. A logged-out browser showed "r/one_stop_left_dev is private" instead of the post. The November 24 check used `over18`, which only shows whether a subreddit is marked adult. It also missed a 403 error from a logged-out request. The count of 2 members came from the same response and was correct then.
-- [x] Version 0.0.2 uploaded from commit `69109ab` and installed on December 1. `devvit list installs` shows `one-stop-left (v0.0.2)`. The new version has not been opened in a Reddit post.
+- [x] Public test subreddit. The owner later made it public, and the main post page opened while logged out. **The game did not load in that check.** Reddit marked the post as `customPost`, but its media area was empty and no game frame was found. The cause is unknown. A logged-in account has not been tested.
+- **Correction, December 1:** r/one_stop_left_dev was private until that change. A logged-out browser showed "r/one_stop_left_dev is private" instead of the post. The November 24 check used `over18`, which only shows whether a subreddit is marked adult. It also missed a 403 error from a logged-out request. The count of 2 members came from the same response and was correct then.
+- [x] Version 0.0.2 uploaded from commit `69109ab` and installed on December 1. `devvit list installs` shows `one-stop-left (v0.0.2)`. The game has not been confirmed to load in a Reddit post.
 - [x] App installed — install count 1.
 - [x] Interactive Post created and public permalink recorded — https://www.reddit.com/r/one_stop_left_dev/comments/1y49g7g/one_stop_left_three_errands_six_moves_one_matatu/
 - [ ] Inline launch → expanded game
